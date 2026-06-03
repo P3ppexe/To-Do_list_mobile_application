@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>To-do List</title>
+        <link rel="stylesheet" href="../static/style.css">
+        <script src="../static/main.js"></script>
+    </head>
+    <body>
+        <header>
+            <h1>Today</h1>
+        </header>
+            <div id="menu">
+                <ul>
+                    <form action="/" method="POST">
+                        <button type="submit" onclick="change_to_doButton()" class="buttons" id="to-do">To-do</button>
+                    </form>
+                    <form action="/completed_tasks_page" method="POST">
+                       <button type="submit" onclick="change_completedButton()" class="buttons" id="completed">Completed</button>
+                    </form>
+                </ul>
+            </div>
+
+        <section>
+            {%if completed_tasks%}
+                {%for task_id,task_name,task_desc in completed_tasks%}
+                    <div class="task">
+                        <h3 class="task-title">{{task_name}}</h3> 
+                        <p class="task-desc">{{task_desc}}</p>
+                        <input type="hidden" name="idToDelete" value="{{task_id}}">
+                        <button type="submit" id="delete-button">Delete</button>
+                        </div>
+                {%endfor%}
+            {%else%}
+                <h2>No completed tasks found</h2>
+            {%endif%}
+        </section>
+    </body>
+</html>

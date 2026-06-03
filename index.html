@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>To-do List</title>
+        <link rel="stylesheet" href="../static/style.css">
+        <script src="../static/main.js"></script>
+    </head>
+    <body>
+        <header>
+            <h1>Today</h1>
+        </header>
+        <section>
+
+            <div id="menu">
+                <ul>
+                    <form action="/" method="POST">
+                        <button type="submit" onclick="change_to_doButton()" class="buttons" id="to-do">To-do</button>
+                    </form>
+                    <form action="/completed_tasks_page" method="POST">
+                       <button type="submit" onclick="change_completedButton()" class="buttons" id="completed">Completed</button>
+                    </form>
+                </ul>
+            </div>
+
+            <div id="add-task" onclick="reveal_addTask()">
+                <img id="plus-img" src="../static/plus.webp" alt="plus sign">
+            </div>
+
+            <div id="tasks-container">
+                
+                {%if tasks%} <!--This is a special suntax used with the Jinja engine and it allows python to run onto html for iterations and if statements-->
+                    {%for task_id,task_name,task_description in tasks%}
+                        <div class="task">
+                            <h3 class="task-title">{{task_name}}</h3> 
+                            <p class="task-desc">{{task_description}}</p>
+                            <form action="/complete_task" method="POST">
+                                <button type="submit">Complete</button>
+                                <!--This are invisible values which will be used by flask to gather the data-->
+                                <input type="hidden" name="nameToSave" value="{{task_name}}">
+                                <input type="hidden" name="descToSave" value="{{task_description}}">
+                                <input type="hidden" name="idToSave" value="{{task_id}}">
+                            </form>
+                            <form action="/delete_task" method="POST">
+                                <input type="hidden" name="idToDelete" value="{{task_id}}">
+                                <button type="submit" id="delete-button">Delete</button>
+                            </form>
+                            
+                         </div>
+                    {%endfor%} <!--we need to end the for loop and the if statement-->
+                {%else%}
+                    <h3 style="text-align: center;">No tasks are available, please enter a new task</h3>
+                {%endif%}
+
+            </div> 
+
+            <!--Hidden container to add a task-->
+
+            <div id="new-task-container" class="overlay">
+                <div class="new-task-content">
+                    <h2>Add New Task</h2>
+
+                    <form action="/add_task" method="POST">
+                        <label for="newTask-title">Task Title</label>
+                        <input name="newTask_title" type="text" id="newTask-title" placeholder="e.g..,Workout" required>
+
+                        <label for="newTask-desc">Task Description</label>
+                        <input name="newTask_desc" type="text" id="newTask-desc" placeholder="Enter description..." required>
+                    
+
+                        <div id="newTask-button">
+                            <button type="submit" onclick="saveBtn_clicked()" id="add-newTask"> Save Task </button>
+                            <button onclick="cancelBtn_clicked()" id="cancel-newTask">Cancel</button>
+                        </div>
+                 </form>
+                </div>
+            </div>
+
+
+
+
+        </section>
+    </body>
+</html>
